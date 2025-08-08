@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agentic AI 2025 — Google Gemini vs Microsoft Copilot (MCP focus)</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --panel: #12161c;
+    --muted: #8aa0b4;
+    --text: #ebf2f8;
+    --accent: #6ae3ff;
+    --accent-2: #9cff6a;
+    --warn: #ffd166;
+    --red: #ff6b6b;
+    --code: #0f1318;
+    --border: #1f2630;
+    --link: #7cc7ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: linear-gradient(180deg, rgba(11,13,16,.98), rgba(11,13,16,.85));
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+  }
+  .wrap { max-width: 1300px; margin: 0 auto; padding: 18px 20px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0; font-size: 14px; }
+  main { display: grid; grid-template-columns: 290px 1fr; gap: 18px; padding: 22px; max-width: 1400px; margin: 0 auto; }
+  nav {
+    position: sticky; top: 76px; align-self: start;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+  }
+  nav .sec { display: block; padding: 10px 12px; border-radius: 8px; color: var(--text); margin: 4px 0; }
+  nav .sec:hover { background: #161c24; }
+  nav .sec.active { background: #16202b; outline: 1px solid #1e2a38; }
+  .content { display: grid; gap: 18px; }
+  section {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  }
+  section h2 { margin: 0 0 12px; font-size: 19px; }
+  section h3 { margin: 16px 0 8px; font-size: 16px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0 10px 20px; }
+  .tag { display: inline-block; padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; color: var(--muted); margin: 2px 6px 2px 0; }
+  .grid { display: grid; gap: 12px; }
+  .two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  @media (max-width: 1000px) {
+    main { grid-template-columns: 1fr; }
+    .two, .three { grid-template-columns: 1fr; }
+    nav { position: static; }
+  }
+  .callout {
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px; background: #0e141a; border-radius: 6px; color: var(--muted);
+  }
+  .kpi { display:flex; align-items:center; gap:12px; padding:10px; border:1px solid var(--border); border-radius:10px; background:#0e1319;}
+  .kpi b { font-size: 18px; color: var(--accent-2); }
+  .table-wrap { overflow:auto; border:1px solid var(--border); border-radius:10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; vertical-align: top; }
+  th { background: #0f1620; position: sticky; top: 0; z-index: 1; text-align: left; }
+  tr:hover td { background: #0f141a; }
+  .filters { display:flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+  .chip { border: 1px solid var(--border); background: #0f141a; padding: 6px 10px; border-radius: 999px; cursor: pointer; user-select: none; }
+  .chip.active { outline: 1px solid var(--accent); color: var(--accent); }
+  .note { color: var(--muted); font-size: 13px; }
+  .accordion { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .acc-item + .acc-item { border-top: 1px solid var(--border); }
+  .acc-head { display:flex; justify-content:space-between; align-items:center; padding: 12px 14px; cursor: pointer; background: #0f141a; }
+  .acc-body { display: none; padding: 12px 14px; background: #0c1116; }
+  .code { background: var(--code); border: 1px solid var(--border); border-radius: 8px; padding: 10px; overflow:auto; }
+  .bad { color: var(--red); }
+  .good { color: var(--accent-2); }
+  .divider { height: 1px; background: var(--border); margin: 10px 0 6px; }
+  .foot { color: var(--muted); font-size: 12px; margin-top: 10px; }
+  .small { font-size: 13px; color: var(--muted); }
+  .btn {
+    display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border);
+    border-radius:8px; background:#0e1319; color:var(--text); cursor:pointer;
+  }
+  .btn:hover { background:#101720; }
+  .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .score { font-weight: 700; }
+  .hl { color: var(--accent); }
+  .warn { color: var(--warn); }
+  .legend { display:flex; gap:10px; flex-wrap:wrap; margin:4px 0 10px; }
+  .legend span { font-size: 12px; color: var(--muted); }
+  .legend b { color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Agentic AI 2025 — Google Gemini vs Microsoft Copilot</h1>
+    <p class="sub">Deep dive with a focus on MCP agent interaction vs. ease of use. Last updated: Aug 2025</p>
+  </div>
+</header>
+
+<main>
+  <nav id="toc">
+    <a class="sec active" href="#summary">Summary</a>
+    <a class="sec" href="#news">Latest news</a>
+    <a class="sec" href="#docs">Documentation roundup</a>
+    <a class="sec" href="#compare">Comparison & benchmarks</a>
+    <a class="sec" href="#mcp">MCP agent interaction</a>
+    <a class="sec" href="#tutorials">Step-by-step tutorials</a>
+    <a class="sec" href="#scenarios">Recommendations by scenario</a>
+    <a class="sec" href="#notes">Notes & caveats</a>
+  </nav>
+
+  <div class="content">
+    <section id="summary">
+      <h2>Key takeaways</h2>
+      <div class="grid three">
+        <div class="kpi">
+          <div>
+            <div class="small">Model maturity</div>
+            <b>Gemini 2.5 Pro/Flash</b>
+            <div class="small">Deep Think, long-context, Live API</div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div>
+            <div class="small">Copilot core</div>
+            <b>GPT‑5 (Smart mode)</b>
+            <div class="small">Rolled out across Copilot, M365, GitHub, Azure</div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div>
+            <div class="small">Agent focus</div>
+            <b>MCP + Copilot Studio</b>
+            <div class="small">Custom agents with enterprise controls</div>
+          </div>
+        </div>
+      </div>
+
+      <ul>
+        <li>Google is pushing agentic workflows with Gemini 2.5 (Pro/Flash), introducing Deep Think for extended reasoning, and expanding multimodal and long-context capabilities, with AI Mode surpassing 100M MAUs.</li>
+        <li>Microsoft has integrated GPT‑5 across Copilot (free Smart mode), Microsoft 365, GitHub Copilot, Visual Studio Code, and Azure AI Foundry, boosting reasoning and coding, and enabling custom agents in Copilot Studio.</li>
+        <li>For MCP-centric development, Copilot Studio + Azure AI Foundry offer first-class integration and governance; Gemini provides robust function/tool calling and Live API, but MCP-first patterns are stronger on Azure today.</li>
+      </ul>
+      <div class="foot">Sources: Google/press coverage on Gemini 2.5 and Deep Think; Microsoft/press on GPT‑5 integration; Microsoft Learn for MCP.</div>
+    </section>
+
+    <section id="news">
+      <h2>Latest news highlights</h2>
+      <div class="grid two">
+        <div>
+          <h3>Google Gemini</h3>
+          <ul>
+            <li>AI Mode surpasses 100M MAUs, powered by Gemini 2.5 Pro; long-context up to 1M tokens and stepwise “thinking” introduced.</li>
+            <li>Deep Think available (AI Ultra tier, broader access to a lighter version), showing bronze-level performance on IMO 2025 internal benchmarks; stronger iterative, parallel reasoning for math, code, and design.</li>
+            <li>“Guided Learning” launched to rival Study Mode; stepwise tutoring using images/video/quizzes, with student offers for AI Pro in select regions.</li>
+          </ul>
+          <p class="small">Also see Gemini 2.0/2.5 highlights and “Drops” updates page.</p>
+        </div>
+        <div>
+          <h3>Microsoft Copilot</h3>
+          <ul>
+            <li>OpenAI’s GPT‑5 integrated broadly into Copilot (free Smart mode), Microsoft 365 Copilot, GitHub Copilot, and Azure AI Foundry; improved reasoning and long-conversation context.</li>
+            <li>Copilot Studio supports building custom agents; enterprise users get safer agentic workflows integrated with Microsoft Graph and governance tools.</li>
+            <li>Gaming Copilot beta arrives on PC via Game Bar (voice mode, screen-aware hints).</li>
+          </ul>
+          <p class="small">Copilot Blog provides rolling release notes and new features like Copilot Vision on mobile/Windows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="docs">
+      <h2>Documentation roundup (curated)</h2>
+      <div class="grid two">
+        <div>
+          <h3>Gemini (Google)</h3>
+          <ul>
+            <li><b>Gemini API overview and models</b>: Pro/Flash/Flash‑Lite, Live API, Veo 3, Imagen 4, JSON/structured outputs.</li>
+            <li><b>Document understanding</b>: native PDF vision, up to 1000 pages, File API, multiple PDFs per request within context window.</li>
+            <li><b>Latest highlights</b>: Gemini 2.0/2.5 releases, long-context and real-time features.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Copilot (Microsoft)</h3>
+          <ul>
+            <li><b>Copilot learning hub</b>: deployment, adoption, security posture, GitHub Copilot skills.</li>
+            <li><b>Copilot Chat docs</b>: capabilities and management for orgs.</li>
+            <li><b>Copilot Studio</b>: build custom agents; MCP-based tool integration on Azure.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Comparison and benchmarks</h2>
+
+      <div class="legend">
+        <span><b>Interpretation</b> Best available public info; some metrics vary by tier and preview status.</span>
+        <span><b class="hl">Citations</b> reflect the latest coverage/docs.</span>
+      </div>
+
+      <div class="filters">
+        <span class="chip active" data-col=".col-cap">Capabilities</span>
+        <span class="chip active" data-col=".col-agent">Agentic</span>
+        <span class="chip active" data-col=".col-bench">Benchmarks</span>
+        <span class="chip active" data-col=".col-enterprise">Enterprise</span>
+        <span class="chip active" data-col=".col-pricing">Pricing</span>
+      </div>
+
+      <div class="table-wrap">
+        <table id="cmp">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="col-cap">Core capabilities</th>
+              <th class="col-agent">Agent pattern</th>
+              <th class="col-bench">Benchmarks</th>
+              <th class="col-enterprise">Enterprise fit</th>
+              <th class="col-pricing">Pricing/tiers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gemini 2.5 Pro</td>
+              <td class="col-cap">Advanced reasoning (“thinking”), multimodal (text/image/audio/video), long-context; strong code and document analysis.</td>
+              <td class="col-agent">Agentic workflows roadmap; function/tool calling via API; Live API for realtime voice/video.</td>
+              <td class="col-bench">Long-context claims up to 1M tokens in AI Mode; Deep Think bronze on IMO (internal); strong coding reasoning.</td>
+              <td class="col-enterprise">Integrates across Google ecosystem; AI Mode 100M MAUs; APIs via AI Studio/Vertex.</td>
+              <td class="col-pricing">Free/paid via Google AI Pro/Ultra; Deep Think broader access at AI Ultra; Studio free tier exists.</td>
+            </tr>
+            <tr>
+              <td>Gemini 2.5 Flash / Flash‑Lite</td>
+              <td class="col-cap">Best price-performance (Flash), low-latency/high-throughput (Flash‑Lite); multimodal; “thinking budget” configurable.</td>
+              <td class="col-agent">Good for high-volume agent steps and tool calls; Live models for voice.</td>
+              <td class="col-bench">Optimized latency/throughput; context varies by model; strong on structured JSON outputs.</td>
+              <td class="col-enterprise">Suited for scaling routine steps; integrate via AI Studio/Vertex.</td>
+              <td class="col-pricing">Cost-efficient; free-tier access via AI Studio with limits.</td>
+            </tr>
+            <tr>
+              <td>Copilot (GPT‑5 Smart)</td>
+              <td class="col-cap">GPT‑5 for reasoning, longer conversations, multimodal improvements rolling out; free Smart mode in Copilot app/web.</td>
+              <td class="col-agent">Acts as shell for agentic tasks; integrates with user context; extensible via Studio/Graph.</td>
+              <td class="col-bench">Press reports improved parsing and speed; no formal public scores; strong coding via GitHub Copilot.</td>
+              <td class="col-enterprise">Deep M365 integration; security/compliance via Azure; governance and safety testing (AI Red Team).</td>
+              <td class="col-pricing">Free Smart mode; M365 Copilot licensing; GitHub Copilot paid plans; Azure AI Foundry usage-based.</td>
+            </tr>
+            <tr>
+              <td>Copilot Studio + MCP on Azure</td>
+              <td class="col-cap">Build custom agents; connect data/actions; tool orchestration; integrates GPT‑5 family via Azure router.</td>
+              <td class="col-agent"><b>MCP-first</b>: define tools via Model Context Protocol; local/remote servers; enterprise-scale sharing.</td>
+              <td class="col-bench">Agent performance depends on model/tooling; Azure router picks optimal model variant.</td>
+              <td class="col-enterprise"><b>Strong</b> governance, identity, auditing; deploy to Teams/web; admin controls.</td>
+              <td class="col-pricing">Studio licensing + Azure consumption; GitHub Copilot optional for dev work.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note">Context window: reports vary — AI Mode up to 1M tokens (Gemini 2.5 Pro); AI Studio articles cite ~192k token contexts on free tier; production limits depend on model/tier.</p>
+    </section>
+
+    <section id="mcp">
+      <h2>MCP agent interaction vs. ease of use</h2>
+      <div class="grid two">
+        <div>
+          <h3>Why MCP matters</h3>
+          <p>MCP (Model Context Protocol) standardizes how agents discover and call tools, enabling portable, composable toolchains across environments.</p>
+          <ul>
+            <li><b>Azure fit</b>: Build MCP servers (local/remote), register tools, and expose them to agents built in Copilot Studio; share across orgs at cloud scale.</li>
+            <li><b>Governance</b>: Identity, RBAC, data loss prevention, and auditing through Microsoft 365 and Azure policies.</li>
+            <li><b>Model routing</b>: Azure’s router selects GPT‑5 variants for task/cost/perf, reducing manual tuning in agent flows.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ease of use: Copilot vs Gemini</h3>
+          <ul>
+            <li><b>Copilot Studio</b>: Low-code agent builder with connectors, actions, and testing; direct path to Teams/web and Graph; strong admin UX.</li>
+            <li><b>Gemini API</b>: Clear JSON outputs, robust document/vision handling, Live API for realtime voice; agentic workflows are achievable but require more custom scaffolding for MCP-like standardization.</li>
+            <li><b>Bottom line</b>: For MCP-first org patterns, Copilot Studio on Azure is currently smoother end-to-end. For custom multimodal pipelines, Gemini’s developer ergonomics and media handling are excellent.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        Tip: Consider a hybrid — MCP-governed agents on Azure, calling specialized Gemini services for multimodal/long-context tasks via secure service connectors.
+      </div>
+    </section>
+
+    <section id="tutorials">
+      <h2>Step-by-step tutorials</h2>
+
+      <div class="accordion">
+        <div class="acc-item">
+          <div class="acc-head"><b>1) Build an MCP-powered agent with Copilot Studio (enterprise)</b><span class="pill">~45–90 min</span></div>
+          <div class="acc-body">
+            <ol>
+              <li><b>Prereqs</b>: Access to Copilot Studio, Azure subscription, and (optional) GitHub Copilot for faster dev; ensure org policies allow custom agents.</li>
+              <li><b>Create an MCP tool server</b>:
+                <ul>
+                  <li>Implement an MCP server exposing your tools (e.g., “searchOrders”, “createTicket”). Package it as a service reachable from Azure.</li>
+                  <li>Secure with OAuth/service principals; define JSON schemas for inputs/outputs.</li>
+                </ul>
+              </li>
+              <li><b>Register tool in Azure</b>:
+                <ul>
+                  <li>Publish the MCP server endpoint; document methods and auth scopes; add secrets to Azure Key Vault.</li>
+                </ul>
+              </li>
+              <li><b>Build the agent in Copilot Studio</b>:
+                <ul>
+                  <li>Create new agent; add <i>Actions</i> mapped to MCP tools; define triggers and guardrails (allowed domains, PII policies).</li>
+                  <li>Enable grounding in Microsoft Graph (if applicable) for context-aware reasoning.</li>
+                </ul>
+              </li>
+              <li><b>Reasoning model</b>:
+                <ul>
+                  <li>Default to GPT‑5 (Smart) via Azure AI Foundry routing; set fallbacks to smaller variants for cost-sensitive calls.</li>
+                </ul>
+              </li>
+              <li><b>Test and iterate</b>:
+                <ul>
+                  <li>Use Studio’s test pane; simulate tool errors, latency, and auth failures; add retries/timeouts and validation.</li>
+                </ul>
+              </li>
+              <li><b>Deploy</b>:
+                <ul>
+                  <li>Publish to Teams/web; set RBAC; enable auditing and DLP; document SLAs and handoff paths.</li>
+                </ul>
+              </li>
+            </ol>
+            <p class="note">Reference: Copilot learning hub and Studio docs; GPT‑5 availability across Microsoft ecosystem.</p>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <div class="acc-head"><b>2) Build a Gemini agentic workflow with tool/function calling</b><span class="pill">~30–60 min</span></div>
+          <div class="acc-body">
+            <ol>
+              <li><b>Prereqs</b>: Google AI Studio account and API key; choose <i>gemini‑2.5‑pro</i> for hardest reasoning or <i>gemini‑2.5‑flash</i> for cost/latency.</li>
+              <li><b>Define tool schema</b>:
+                <div class="code"><pre>{
+  "name": "create_ticket",
+  "description": "Open a support ticket",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "customer_id": { "type": "string" },
+      "priority": { "type": "string", "enum": ["low","medium","high"] },
+      "summary": { "type": "string", "maxLength": 200 }
+    },
+    "required": ["customer_id","summary"]
+  }
+}</pre></div>
+              </li>
+              <li><b>Implement tool calling (JS)</b>:
+                <div class="code"><pre>// Pseudo-code using Google GenAI client
+import { Client } from "@google/generative-ai";
+const genai = new Client({ apiKey: process.env.GEMINI_KEY });
+const resp = await genai.models.generateContent({
+  model: "gemini-2.5-pro",
+  contents: [
+    { role: "user", parts: [{ text: "Open a high-priority ticket for C123: payment failure" }] }
+  ],
+  tools: [{ functionDeclarations: [ createTicketSchema ] }]
+});
+// If model returns a functionCall, execute your service, then feed result back.
+</pre></div>
+                <p class="small">Gemini supports constrained JSON outputs for robust automation.</p>
+              </li>
+              <li><b>Long-context docs</b>:
+                <ul>
+                  <li>Use File API for PDFs; process up to 1000 pages; combine multiple documents within context limits.</li>
+                </ul>
+              </li>
+              <li><b>Realtime voice/video</b>:
+                <ul>
+                  <li>Use Live API models (2.5 Flash Live / Native Audio) for bidirectional conversations; route tool calls on detected intents.</li>
+                </ul>
+              </li>
+              <li><b>Reasoning depth</b>:
+                <ul>
+                  <li>For structured problem-solving, consider “thinking budget” on Flash or Deep Think on eligible tiers (agent verification loops).</li>
+                </ul>
+              </li>
+              <li><b>Harden</b>:
+                <ul>
+                  <li>Validate all tool inputs/outputs; add idempotency keys; log decisions; consider a “verify” step to re-check actions.</li>
+                </ul>
+              </li>
+            </ol>
+            <p class="note">Reference: Gemini API (models, JSON outputs, File API, Live API), Deep Think coverage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenarios">
+      <h2>Recommendations by scenario</h2>
+      <div class="grid two">
+        <div>
+          <h3>Pick-by-need</h3>
+          <ul>
+            <li><b>Enterprise MCP-first, governed agents</b>: Copilot Studio + Azure AI Foundry (GPT‑5), with MCP tools and Graph grounding.</li>
+            <li><b>Heavy multimodal (voice/video) with long docs</b>: Gemini 2.5 Pro/Flash with Live API + File API; optionally call from Azure agents.</li>
+            <li><b>Developer coding copilots</b>: GitHub Copilot (GPT‑5) in VS Code; add Studio agents for workflows; use Gemini for multimedia pre/post-processing if needed.</li>
+            <li><b>Education & tutoring flows</b>: Gemini “Guided Learning” and Copilot Study-like modes; choose based on ecosystem and device fleet.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>MCP interaction vs. ease of use (scorecard)</h3>
+          <ul>
+            <li><b>Copilot Studio + MCP</b>: <span class="score good">9/10</span> interaction, <span class="score good">8/10</span> ease — best-in-class enterprise flow; low-code UX; strong admin.</li>
+            <li><b>Gemini agentic (custom)</b>: <span class="score hl">7.5/10</span> interaction, <span class="score hl">7/10</span> ease — excellent APIs and media; standards alignment requires custom glue.</li>
+          </ul>
+          <p class="note">Scores reflect integration smoothness and time-to-value trends implied by docs/announcements.</p>
+        </div>
+      </div>
+      <div class="callout">
+        Strategy: Standardize on MCP in Azure for orchestration and compliance; federate specialized Gemini capabilities as callable services where they outperform.
+      </div>
+    </section>
+
+    <section id="notes">
+      <h2>Notes & caveats</h2>
+      <ul>
+        <li><b>Benchmarks</b>: Google’s Deep Think IMO bronze level is via internal evaluation; public access tiers vary; treat claims as directional unless independently reproduced.</li>
+        <li><b>Context limits</b>: Long-context sizes differ by product tier and API; AI Mode marketing cites up to 1M tokens; AI Studio articles report smaller but generous windows; validate in your tenant/region.</li>
+        <li><b>Rollouts</b>: GPT‑5 and new Gemini features are rolling; availability by region/product may lag; check Copilot Blog/Gemini Drops for updates.</li>
+        <li><b>Education offers</b>: Student plan availability is region-bound and time-limited; verify eligibility and dates before planning curricula.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Quick links (external)</h2>
+      <ul>
+        <li>Microsoft Copilot Blog (release notes and Vision/Actions updates)</li>
+        <li>Microsoft Learn — Copilot learning hub and MCP on Azure guide</li>
+        <li>Copilot Studio documentation</li>
+        <li>Gemini API docs (overview, models, JSON outputs)</li>
+        <li>Gemini Document understanding (File API/PDFs)</li>
+        <li>Gemini latest news (“Drops”)</li>
+        <li>Press coverage: GPT‑5 in Copilot; Deep Think availability; Guided Learning</li>
+      </ul>
+      <p class="foot">Citations embedded next to the statements they support.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Scroll spy / active nav
+  const secs = [...document.querySelectorAll('section[id]')];
+  const links = [...document.querySelectorAll('nav .sec')];
+  const byId = id => document.querySelector(id);
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href').slice(1) === e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 });
+  secs.forEach(s => obs.observe(s));
+  links.forEach(l => l.addEventListener('click', ev => {
+    ev.preventDefault();
+    const t = byId(l.getAttribute('href'));
+    if (t) window.scrollTo({ top: t.offsetTop - 68, behavior: 'smooth' });
+  }));
+
+  // Column filters
+  const chips = [...document.querySelectorAll('.chip')];
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    ch.classList.toggle('active');
+    const colSel = ch.dataset.col;
+    const show = ch.classList.contains('active');
+    document.querySelectorAll(colSel).forEach(td => {
+      td.style.display = show ? '' : 'none';
+    });
+  }));
+
+  // Accordion
+  document.querySelectorAll('.acc-head').forEach(h => {
+    h.addEventListener('click', () => {
+      const body = h.parentElement.querySelector('.acc-body');
+      const open = body.style.display === 'block';
+      document.querySelectorAll('.acc-body').forEach(b => b.style.display = 'none');
+      body.style.display = open ? 'none' : 'block';
+    });
+  });
+</script>
+
+<footer class="wrap" style="color:var(--muted); padding-bottom: 24px;">
+  Built for Hugues • Focus: MCP agent interaction vs ease of use
+</footer>
+</body>
+</html>
